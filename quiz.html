@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário – Transformações CSS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      padding: 32px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: #cbd5f5;
+      margin-bottom: 32px;
+    }
+
+    .quiz {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .question {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .question h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .options label {
+      display: block;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #020617;
+      border: 1px solid #1e293b;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .options label:hover {
+      background: #020617;
+      transform: scale(1.02);
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    .correct {
+      background: rgba(34,197,94,0.15);
+      border-color: #22c55e;
+    }
+
+    .wrong {
+      background: rgba(239,68,68,0.15);
+      border-color: #ef4444;
+    }
+
+    button {
+      margin-top: 32px;
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #020617;
+      font-weight: bold;
+      transition: transform 0.2s;
+      align-self: flex-start;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 24px;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Questionário – Transformações CSS</h1>
+  <p class="subtitle">Responda às perguntas e clique em <strong>Corrigir</strong> para ver seu desempenho.</p>
+
+  <form class="quiz" id="quiz">
+
+    <div class="question" data-correct="b">
+      <h3>1️⃣ Qual função move um elemento sem alterar o layout ao redor?</h3>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> position: absolute</label>
+        <label><input type="radio" name="q1" value="b"> transform: translate()</label>
+        <label><input type="radio" name="q1" value="c"> margin</label>
+      </div>
+    </div>
+
+    <div class="question" data-correct="c">
+      <h3>2️⃣ Qual transformação gira o elemento em torno do próprio centro?</h3>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> scale()</label>
+        <label><input type="radio" name="q2" value="b"> skew()</label>
+        <label><input type="radio" name="q2" value="c"> rotate()</label>
+      </div>
+    </div>
+
+    <div class="question" data-correct="a">
+      <h3>3️⃣ Qual transformação cria efeito 3D no eixo X ou Y?</h3>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> rotateX() e rotateY()</label>
+        <label><input type="radio" name="q3" value="b"> translate()</label>
+        <label><input type="radio" name="q3" value="c"> scale()</label>
+      </div>
+    </div>
+
+    <div class="question" data-correct="b">
+      <h3>4️⃣ Qual função aumenta ou diminui o tamanho do elemento?</h3>
+      <div class="options">
+        <label><input type="radio" name="q4" value="a"> rotate()</label>
+        <label><input type="radio" name="q4" value="b"> scale()</label>
+        <label><input type="radio" name="q4" value="c"> matrix()</label>
+      </div>
+    </div>
+
+    <div class="question" data-correct="c">
+      <h3>5️⃣ Qual transformação inclina o elemento, criando efeito de velocidade?</h3>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a"> scale()</label>
+        <label><input type="radio" name="q5" value="b"> rotate()</label>
+        <label><input type="radio" name="q5" value="c"> skew()</label>
+      </div>
+    </div>
+
+    <div class="question" data-correct="a">
+      <h3>6️⃣ O que a função matrix() faz?</h3>
+      <div class="options">
+        <label><input type="radio" name="q6" value="a"> Combina várias transformações em uma só</label>
+        <label><input type="radio" name="q6" value="b"> Apenas move o elemento</label>
+        <label><input type="radio" name="q6" value="c"> Só funciona em animações</label>
+      </div>
+    </div>
+
+    <button type="button" onclick="corrigir()">✅ Corrigir</button>
+    <div class="result" id="result"></div>
+
+  </form>
+
+  <script>
+    function corrigir() {
+      const questions = document.querySelectorAll('.question');
+      let score = 0;
+
+      questions.forEach((q, index) => {
+        const correct = q.dataset.correct;
+        const checked = q.querySelector('input:checked');
+        const labels = q.querySelectorAll('label');
+
+        labels.forEach(label => label.classList.remove('correct', 'wrong'));
+
+        if (checked) {
+          const selectedLabel = checked.parentElement;
+          if (checked.value === correct) {
+            selectedLabel.classList.add('correct');
+            score++;
+          } else {
+            selectedLabel.classList.add('wrong');
+            q.querySelector(`input[value="${correct}"]`).parentElement.classList.add('correct');
+          }
+        }
+      });
+
+      document.getElementById('result').innerText = `🎯 Você acertou ${score} de ${questions.length} questões.`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformações CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>📐 Transformações CSS</h1>
+  <p>Esta página reúne explicações e exemplos práticos de <strong>transformações CSS</strong>, usando contexto de Game/UI e projetos de portfólio.</p>
+
+  <p>As transformações permitem mover, girar, aumentar, diminuir ou distorcer elementos na tela sem quebrar o layout.</p>
+  <p>👉 Todas usam a propriedade:</p>
+  <code>transform: função();</code>
+  <br>
+  <section class="section">
+    <h2>🔹 translate()</h2>
+    <p>Move o elemento no eixo X (horizontal) e Y (vertical), sem alterar o espaço original no layout.</p>
+    <div class="example-area">
+      <div class="box translate">translate()</div>
+    </div>
+    <br>
+    <p>Exemplo:</p>
+    <code>transform: translate(50px, 20px);</code>
+    <br><br>
+    <ul>
+        <li>50px → direita</li>
+        <li>20px → para baixo</li>
+        <li>Pode usar valores negativos</li>
+    </ul>
+    <br>
+    <p>📌 Importante:</p>
+    <p>O elemento se move visualmente, mas o espaço original dele continua o mesmo.</p>
+    <br>
+  </section>
+
+  <section class="section">
+    <h2>🔹 rotate()</h2>
+    <p>Gira o elemento em torno do próprio centro.</p>
+    <div class="example-area">
+      <div class="box rotate">rotate()</div>
+    </div>
+    <br>
+    <p>Exemplo:</p>
+    <code>transform: rotate(45deg);</code>
+    <br><br>
+    <ul>
+        <li>deg = graus</li>
+        <li>Valores negativos giram para o outro lado</li>
+    </ul>
+    <br>
+  </section>
+
+  <section class="section">
+    <h2>🔹 rotateX() e rotateY()</h2>
+    <p>Giram o elemento no eixo X ou Y, criando efeito de profundidade (3D).</p>
+    <div class="example-area">
+      <div class="box rotateX">rotateX()</div>
+      <div class="box rotateY">rotateY()</div>
+    </div>
+    <br>
+    <p>Exemplos:</p>
+    <code>transform: rotateX(60deg);</code>
+    <br>
+    <code>transform: rotateY(60deg);</code>
+    <br><br>
+    <ul>
+        <li>rotateX() → gira para frente / trás</li>
+        <li>rotateY() → gira para esquerda / direita</li>
+    </ul>
+    <br>
+    <p>📌 Geralmente funciona melhor com:</p>
+    <code>perspective: 500px;</code>
+    <br><br>
+  </section>
+
+  <section class="section">
+    <h2>🔹 scale()</h2>
+    <p>Aumenta ou diminui o tamanho do elemento.</p>
+    <div class="example-area">
+      <div class="box scale">scale()</div>
+    </div>
+    <br>
+    <p>Exemplo:</p>
+    <code>transform: scale(1.5);</code>
+    <br><br>
+    <ul>
+        <li>1 → tamanho normal</li>
+        <li>1 → aumenta</li>
+        <li>&lt;1 → diminui</li>
+    </ul>
+    <br>
+    <p>Também pode separar eixos:</p>
+    <code>transform: scale(2, 0.5);</code>
+    <br><br>
+  </section>
+
+  <section class="section">
+    <h2>🔹 skew()</h2>
+    <p>Inclina (entorta) o elemento, criando efeito de velocidade ou estilo.</p>
+    <div class="example-area">
+      <div class="box skew">skew()</div>
+    </div>
+    <br>
+    <p>Exemplo:</p>
+    <code>transform: skew(20deg, 10deg);</code>
+    <br><br>
+    <ul>
+        <li>Primeiro valor → eixo X</li>
+        <li>Segundo valor → eixo Y</li>
+    </ul>
+    <br>
+    <p>📌 Muito usado para efeitos visuais, banners e cards modernos.</p>
+    <br>
+  </section>
+
+  <section class="section">
+    <h2>🧮 matrix()</h2>
+    <p>A função <strong>matrix()</strong> combina várias transformações (scale, rotate, skew e translate) em uma única linha.</p>
+    <p><strong>matrix(a, b, c, d, e, f)</strong></p>
+    <p>a = escala X | d = escala Y<br>b e c = inclinação/rotação<br>e = movimento X | f = movimento Y</p>
+
+    <div class="example-area">
+      <div class="box normal">Normal</div>
+      <div class="box legendary">Lendário<br>matrix()</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🎮 Power Cards – Exemplo Game/UI</h2>
+    <p>Exemplo de uso das transformações em uma interface inspirada em jogos.</p>
+    <div class="cards">
+      <div class="card fire">🔥 Fogo</div>
+      <div class="card ice">❄️ Gelo</div>
+      <div class="card lightning">⚡ Raio</div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center;">
+    <h2>🧠 Teste seus conhecimentos</h2>
+    <p>Agora que você já viu as explicações e exemplos, que tal testar o que aprendeu?</p>
+    <a href="quiz.html" class="quiz-btn">🎮 Ir para o Quiz</a>
+  </section>
+
+  <footer>
+    <p>Projeto educacional – Transformações CSS</p>
+  </footer>
+
+</body>
+</html>
